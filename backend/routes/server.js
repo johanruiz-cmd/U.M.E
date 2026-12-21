@@ -8,9 +8,15 @@ const cors = require('cors');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// Importar rutas modulares
+const aiRoutes = require('./routes/ai');
+
 // Middlewares de seguridad y lectura de datos JSON
 app.use(cors());
 app.use(express.json());
+
+// Conectar rutas de la API
+app.use('/api/ai', aiRoutes);
 
 // Ruta de verificación para saber que el servidor está encendido
 app.get('/', (req, res) => {
