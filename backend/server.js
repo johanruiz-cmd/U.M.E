@@ -10,6 +10,7 @@ const PORT = process.env.PORT || 3000;
 
 // Importar rutas modulares
 const aiRoutes = require('./routes/ai');
+const storiesRoutes = require('./routes/stories');
 
 // Middlewares de seguridad y lectura de datos JSON
 app.use(cors());
@@ -17,6 +18,15 @@ app.use(express.json());
 
 // Conectar rutas de la API
 app.use('/api/ai', aiRoutes);
+app.use('/api/stories', storiesRoutes);
+
+// Aviso temporal para la sección de Boletos y Apartados QR (Próximamente)
+app.all('/api/tickets', (req, res) => {
+  res.status(503).json({
+    disponible: false,
+    mensaje: 'La función de boletos y apartados QR aún no está disponible. ¡Próximamente!'
+  });
+});
 
 // Ruta de verificación para saber que el servidor está encendido
 app.get('/', (req, res) => {
