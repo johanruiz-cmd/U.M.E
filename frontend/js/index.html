@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>U.M.E. — El Portal de la Zona Maya</title>
+
+  <!-- Manifiesto PWA y color de barra en celular -->
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#164A32" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tipografías editoriales y de interfaz -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ume: {
+              forest: '#164A32',
+              forestDark: '#0F3423',
+              cream: '#F6F1E7',
+              sand: '#EDE5D4',
+              terracotta: '#C84B31',
+              ochre: '#D4A043'
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #E5DFD2;
+      color: #1F2421;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center sm:p-4">
+
+  <!-- Contenedor principal tipo móvil -->
+  <div class="w-full max-w-[430px] h-[100dvh] sm:h-[850px] bg-ume-cream sm:rounded-[38px] sm:border-[8px] sm:border-stone-900 shadow-2xl overflow-hidden flex flex-col relative">
+
+    <!-- =================================================================== -->
+    <!-- 0. PANTALLA DE CARGA (SPLASH · KAXT A TÚUMBEN BEEL)                  -->
+    <!-- =================================================================== -->
+    <section id="screen-splash" class="absolute inset-0 z-50 bg-[#0D3825] text-white flex flex-col justify-between items-center px-8 py-12 transition-opacity duration-500">
+      <div class="text-center text-[10px] tracking-[0.25em] uppercase text-ume-ochre/80 font-bold">
+        Kaxt a Túumben Beel
+      </div>
+
+      <div class="flex flex-col items-center text-center space-y-4">
+        <div class="w-28 h-28 rounded-full border-4 border-ume-ochre/80 flex items-center justify-center bg-white/5 shadow-xl">
+          <span class="font-serif text-2xl font-extrabold tracking-widest text-ume-sand">U.M.E.</span>
+        </div>
+        <div>
+          <h1 class="font-serif text-5xl font-extrabold text-[#DFC98A] tracking-wide">U.M.E.</h1>
+          <p class="text-xs text-emerald-100/90 mt-1">Unión · Movimiento · Evolución</p>
+        </div>
+        <span class="inline-block px-5 py-1.5 rounded-full bg-[#C99B3B] text-[#0D3825] text-[10px] font-extrabold tracking-wider uppercase shadow">
+          Bienvenidos · Zona Maya
+        </span>
+      </div>
+
+      <div class="w-full space-y-2.5 text-center">
+        <div class="w-full h-2 rounded-full bg-white/15 overflow-hidden border border-ume-ochre/40">
+          <div id="splash-bar" class="h-full w-1/3 bg-[#DFC98A] rounded-full transition-all duration-700"></div>
+        </div>
+        <p class="text-[11px] text-emerald-100/80">Cargando experiencia...</p>
+        <p class="text-[10px] text-emerald-200/60 pt-2">Unidad de Memoria y Educación</p>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 1. PANTALLA DE INICIO DE SESIÓN (U.M.E. / 02)                        -->
+    <!-- =================================================================== -->
+    <section id="screen-login" class="hidden absolute inset-0 z-40 bg-ume-cream text-stone-800 flex flex-col">
+      <div class="bg-[#0D3825] text-white px-6 pt-8 pb-6 text-center space-y-1.5 shrink-0">
+        <p class="text-[10px] font-bold tracking-widest text-ume-ochre uppercase">U.M.E. / 02</p>
+        <div class="w-16 h-16 mx-auto rounded-full border-2 border-ume-ochre/80 flex items-center justify-center bg-white/10">
+          <span class="font-serif text-sm font-extrabold text-ume-sand">U.M.E.</span>
+        </div>
+        <h1 class="font-serif text-3xl font-extrabold text-[#DFC98A]">U.M.E.</h1>
+        <p class="text-[11px] text-emerald-100/90">Unidad de Memoria y Educación</p>
+      </div>
+
+      <div class="flex-1 overflow-y-auto no-scrollbar p-5">
+        <form id="login-form" class="bg-white rounded-3xl p-5 space-y-3.5 shadow-md border border-stone-200">
+          <h2 class="font-serif text-2xl font-extrabold text-[#0D3825] text-center">Iniciar Sesión</h2>
+
+          <div>
+            <label class="block text-[11px] font-bold text-stone-600 mb-1">Usuario o Correo</label>
+            <input id="login-correo" type="text" required placeholder="ejemplo@correo.com o usuario"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-xs focus:outline-none focus:border-ume-forest" />
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-stone-600 mb-1">Contraseña</label>
+            <div class="relative">
+              <input id="login-password" type="password" placeholder="••••••••"
+                class="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-stone-300 text-xs focus:outline-none focus:border-ume-forest" />
+              <button type="button" onclick="togglePasswordVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 text-xs" title="Mostrar u ocultar">
+                👁
+              </button>
+            </div>
+            <div class="text-right mt-1">
+              <button type="button" onclick="mostrarToast('Recuperación de contraseña próximamente')" class="text-[10px] font-semibold text-stone-500 hover:text-ume-forest">
+                ¿Olvidaste tu contraseña?
+              </button>
+            </div>
+          </div>
+
+          <label class="flex items-start gap-2 text-[10px] text-stone-600 cursor-pointer">
+            <input id="login-terms" type="checkbox" checked class="mt-0.5 accent-[#0D3825]" />
+            <span>Acepto los <strong class="underline">Términos y Condiciones</strong> y la <strong class="underline">Política de Privacidad</strong> de U.M.E.</span>
+          </label>
+
+          <p id="login-error" class="hidden text-[11px] font-semibold text-red-600"></p>
+
+          <button type="submit" class="w-full py-3 rounded-full bg-[#0D3825] hover:bg-ume-forestDark text-white text-xs font-extrabold tracking-wide transition">
+            Iniciar sesión
+          </button>
+
+          <div class="flex items-center gap-2 text-[10px] text-stone-400 py-0.5">
+            <span class="flex-1 h-px bg-stone-200"></span>
+            <span>o</span>
+            <span class="flex-1 h-px bg-stone-200"></span>
+          </div>
+
+          <button type="button" onclick="mostrarToast('Inicio con Google se conectará en la siguiente fase')"
+            class="w-full py-2.5 rounded-full border border-stone-300 bg-white hover:bg-stone-50 text-stone-700 text-xs font-bold flex items-center justify-center gap-2 transition">
+            <span>G</span>
+            <span>Continuar con Google</span>
+          </button>
+
+          <p class="text-[11px] text-center text-stone-500 pt-1">
+            ¿No tienes cuenta?
+            <button type="button" onclick="mostrarToast('Registro de cuentas próximamente')" class="font-extrabold text-[#0D3825]">Regístrate</button>
+          </p>
+        </form>
+        <p class="text-[10px] text-center text-stone-400 mt-4">Unión · Movimiento · Evolución</p>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 2. SELECTOR DE IDIOMA (DESPUÉS DE INICIAR SESIÓN · U.M.E. / 02A)    -->
+    <!-- =================================================================== -->
+    <section id="screen-lang" class="hidden absolute inset-0 z-30 bg-ume-cream flex flex-col">
+      <div class="bg-ume-forest text-white px-6 pt-10 pb-8 rounded-b-[32px] text-center space-y-2 shadow-md">
+        <p class="text-[10px] font-bold tracking-widest uppercase text-ume-ochre">U.M.E. / 02A</p>
+        <h2 class="font-serif text-4xl font-extrabold text-ume-sand">Bienvenido</h2>
+        <p class="text-xs text-emerald-100/90">Selecciona tu idioma para comenzar</p>
+      </div>
+
+      <div class="flex-1 p-5 space-y-3 overflow-y-auto no-scrollbar">
+        <button onclick="seleccionarIdioma('ES')" class="w-full text-left bg-white rounded-2xl p-4 border border-stone-200 hover:border-ume-forest shadow-sm transition">
+          <span class="text-[10px] font-extrabold text-ume-terracotta uppercase">01 / Español</span>
+          <h3 class="text-lg font-extrabold text-ume-forest">Bienvenido</h3>
+          <p class="text-xs text-stone-600">Explora la cultura viva de la zona maya.</p>
+        </button>
+
+        <button onclick="seleccionarIdioma('MAYA')" class="w-full text-left bg-white rounded-2xl p-4 border border-stone-200 hover:border-ume-forest shadow-sm transition">
+          <span class="text-[10px] font-extrabold text-ume-terracotta uppercase">02 / Maya Yucateco</span>
+          <h3 class="text-lg font-extrabold text-ume-forest">Ki’imak k óol taale’ex waye’</h3>
+          <p class="text-xs text-stone-600">K’u’ubul u kuxtal u kaajil maaya.</p>
+        </button>
+
+        <button onclick="seleccionarIdioma('EN')" class="w-full text-left bg-white rounded-2xl p-4 border border-stone-200 hover:border-ume-forest shadow-sm transition">
+          <span class="text-[10px] font-extrabold text-ume-terracotta uppercase">03 / Inglés</span>
+          <h3 class="text-lg font-extrabold text-ume-forest">Welcome</h3>
+          <p class="text-xs text-stone-600">Explore the living culture of the Mayan zone.</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. ENCABEZADO PRINCIPAL                                              -->
+    <!-- =================================================================== -->
+    <header class="bg-ume-forest text-white px-5 pt-5 pb-4 shrink-0">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h2 id="hdr-greeting" class="text-lg font-extrabold leading-tight">¡Buenos días!</h2>
+          <p id="hdr-sub" class="text-[11px] text-emerald-100/90">Ma'alob k'iin</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <!-- Tienda comunitaria -->
+          <button onclick="cambiarTab('tienda')" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 transition" title="Tienda Comunitaria">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/>
+            </svg>
+          </button>
+          <!-- Aviso QR temporal -->
+          <button onclick="mostrarAvisoQR()" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 transition" title="Apartados QR">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Buscador -->
+      <div class="mt-3 flex items-center bg-white rounded-full px-3.5 py-2 text-stone-800 shadow-sm">
+        <svg class="w-4 h-4 text-stone-400 mr-2 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input id="home-search" oninput="renderInicio()" type="text" placeholder="Buscar pueblos, museos, cenotes o cooperativas..."
+          class="w-full text-xs bg-transparent focus:outline-none" />
+      </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- 4. CONTENIDO PRINCIPAL (DESPLAZABLE)                                 -->
+    <!-- =================================================================== -->
+    <main id="main-content" class="flex-1 overflow-y-auto no-scrollbar p-4 pb-24 space-y-4">
+      <!-- Se inyecta dinámicamente según la pestaña activa -->
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- 5. BARRA INFERIOR DE 5 ACCESOS                                       -->
+    <!-- =================================================================== -->
+    <nav class="bg-white border-t border-stone-200 px-2 pt-2 pb-3 shrink-0 grid grid-cols-5 items-end text-center">
+      <button onclick="cambiarTab('inicio')" id="nav-inicio" class="flex flex-col items-center gap-0.5 text-ume-forest font-bold text-[10px]">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/></svg>
+        <span>Inicio</span>
+      </button>
+
+      <button onclick="cambiarTab('agenda')" id="nav-agenda" class="flex flex-col items-center gap-0.5 text-stone-500 font-semibold text-[10px]">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>Agenda</span>
+      </button>
+
+      <div class="flex flex-col items-center">
+        <button onclick="cambiarTab('ia')" class="-mt-7 w-14 h-14 rounded-full bg-ume-forest text-white border-4 border-ume-cream shadow-lg flex items-center justify-center font-extrabold text-[11px]">
+          IA
+        </button>
+        <span class="text-[10px] font-bold text-ume-forest mt-0.5">Hey U.M.E.</span>
+      </div>
+
+      <button onclick="cambiarTab('lugares')" id="nav-lugares" class="flex flex-col items-center gap-0.5 text-stone-500 font-semibold text-[10px]">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 21s-6-5.3-6-10a6 6 0 1112 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.5"/></svg>
+        <span>Lugares</span>
+      </button>
+
+      <button onclick="cambiarTab('perfil')" id="nav-perfil" class="flex flex-col items-center gap-0.5 text-stone-500 font-semibold text-[10px]">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <span>Perfil</span>
+      </button>
+    </nav>
+
+    <!-- =================================================================== -->
+    <!-- 6. TOAST / AVISOS (SIN USAR ALERT)                                   -->
+    <!-- =================================================================== -->
+    <div id="toast" class="hidden absolute bottom-20 left-4 right-4 z-50 bg-stone-900 text-white text-xs font-semibold px-4 py-3 rounded-2xl shadow-xl text-center"></div>
+  </div>
+
+  <!-- Módulos propios del Frontend (en orden) -->
+  <script src="./js/config.js"></script>
+  <script src="./js/data.js"></script>
+  <script src="./js/auth.js"></script>
+  <script src="./js/stories.js"></script>
+  <script src="./js/assistant.js"></script>
+
+  <script>
+    // Estado en memoria de la vista
+    let tabActiva = 'inicio';
+    let historiasCache = [];
+    let toastTimer = null;
+
+    // Registrar Service Worker para modo sin internet (PWA)
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    function mostrarToast(mensaje) {
+      const el = document.getElementById('toast');
+      el.textContent = mensaje;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3000);
+    }
+
+    // Aviso solicitado para QR / Apartados
+    function mostrarAvisoQR() {
+      mostrarToast('Aún no disponible · ¡Próximamente!');
+    }
+
+    function togglePasswordVisibility() {
+      const input = document.getElementById('login-password');
+      if (input) input.type = input.type === 'password' ? 'text' : 'password';
+    }
+
+    // Arranque: muestra brevemente el Splash y luego revisa si ya hay sesión iniciada
+    window.addEventListener('DOMContentLoaded', async () => {
+      const splash = document.getElementById('screen-splash');
+      const splashBar = document.getElementById('splash-bar');
+      const usuario = obtenerUsuarioActual();
+
+      setTimeout(() => {
+        if (splashBar) splashBar.style.width = '100%';
+      }, 200);
+
+      setTimeout(() => {
+        if (splash) {
+          splash.style.opacity = '0';
+          splash.style.pointerEvents = 'none';
+          setTimeout(() => splash.classList.add('hidden'), 450);
+        }
+        if (usuario) {
+          actualizarEncabezado(usuario);
+        } else {
+          document.getElementById('screen-login').classList.remove('hidden');
+        }
+      }, 1400);
+
+      document.getElementById('login-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const correo = document.getElementById('login-correo').value.trim();
+        const aceptaTerminos = document.getElementById('login-terms').checked;
+        const err = document.getElementById('login-error');
+
+        if (!aceptaTerminos) {
+          err.textContent = 'Debes aceptar los Términos y Condiciones para continuar.';
+          err.classList.remove('hidden');
+          return;
+        }
+
+        const nombreInferido = correo.includes('@') ? correo.split('@')[0] : correo;
+        const res = iniciarSesionUME({
+          nombre: nombreInferido || 'Visitante',
+          correo: correo.includes('@') ? correo : `${correo}@ume.local`
+        });
+
+        if (!res.ok) {
+          err.textContent = res.error;
+          err.classList.remove('hidden');
+          return;
+        }
+
+        err.classList.add('hidden');
+        document.getElementById('screen-login').classList.add('hidden');
+        document.getElementById('screen-lang').classList.remove('hidden');
+        actualizarEncabezado(res.usuario);
+      });
+
+      historiasCache = await obtenerHistorias24h();
+      renderInicio();
+    });
+
+    function actualizarEncabezado(usuario) {
+      const idioma = obtenerIdiomaPreferido();
+      const saludo = idioma === 'EN' ? 'Good morning!' : (idioma === 'MAYA' ? "Ma'alob k'iin!" : '¡Buenos días!');
+      document.getElementById('hdr-greeting').textContent = saludo;
+      document.getElementById('hdr-sub').textContent = usuario ? `Ma'alob k'iin · ${usuario.nombre}` : "Ma'alob k'iin";
+    }
+
+    function seleccionarIdioma(idioma) {
+      guardarIdiomaPreferido(idioma);
+      document.getElementById('screen-lang').classList.add('hidden');
+      actualizarEncabezado(obtenerUsuarioActual());
+      mostrarToast(`Idioma configurado: ${idioma}`);
+      renderInicio();
+    }
+
+    function cambiarTab(tab) {
+      tabActiva = tab;
+      ['inicio', 'agenda', 'lugares', 'perfil'].forEach(t => {
+        const btn = document.getElementById('nav-' + t);
+        if (btn) {
+          btn.className = t === tab
+            ? 'flex flex-col items-center gap-0.5 text-ume-forest font-bold text-[10px]'
+            : 'flex flex-col items-center gap-0.5 text-stone-500 font-semibold text-[10px]';
+        }
+      });
+
+      if (tab === 'inicio') renderInicio();
+      else if (tab === 'tienda') renderTienda();
+      else if (tab === 'ia') renderIA();
+      else if (tab === 'lugares') renderLugares();
+      else if (tab === 'agenda') renderAgenda();
+      else if (tab === 'perfil') renderPerfil();
+    }
+
+    function renderInicio() {
+      const q = (document.getElementById('home-search')?.value || '').toLowerCase();
+      const pueblos = UME_DATA.comunidades.filter(c =>
+        !q || c.nombre.toLowerCase().includes(q) || c.subtitulo.toLowerCase().includes(q)
+      );
+
+      document.getElementById('main-content').innerHTML = `
+        <!-- Historias de 24 h -->
+        <section>
+          <h3 class="text-xs font-extrabold text-ume-forest mb-2">Historias de 24 h</h3>
+          <div class="flex gap-3 overflow-x-auto no-scrollbar pb-1">
+            ${historiasCache.map(h => `
+              <div onclick="mostrarToast('${h.autor}: ${h.titulo}')" class="shrink-0 w-20 text-center cursor-pointer">
+                <div class="w-16 h-16 mx-auto rounded-full p-0.5 bg-gradient-to-tr from-ume-terracotta to-ume-ochre">
+                  <img src="${h.media_url}" alt="${h.titulo}" class="w-full h-full rounded-full object-cover border-2 border-white" />
+                </div>
+                <p class="text-[10px] font-bold text-stone-700 truncate mt-1">${h.autor}</p>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- Pueblos y comunidades -->
+        <section>
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-sm font-extrabold text-ume-forest">Pueblos y comunidades</h3>
+            <button onclick="cambiarTab('lugares')" class="text-[11px] font-bold text-ume-forest">Ver todos</button>
+          </div>
+          <div class="flex gap-3 overflow-x-auto no-scrollbar pb-1">
+            ${pueblos.map(c => `
+              <div onclick="cambiarTab('lugares')" class="relative shrink-0 w-40 h-28 rounded-2xl overflow-hidden shadow-sm cursor-pointer bg-ume-forest">
+                <img src="${c.imagen}" alt="${c.nombre}" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                <div class="absolute bottom-2.5 left-3 text-white">
+                  <h4 class="text-xs font-extrabold">${c.nombre}</h4>
+                  <p class="text-[10px] text-white/85">${c.subtitulo}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- Tienda Comunitaria destacada -->
+        <section class="bg-white rounded-2xl p-4 border border-stone-200 shadow-sm flex items-center justify-between">
+          <div>
+            <span class="text-[10px] font-extrabold text-ume-terracotta uppercase">Comercio Justo</span>
+            <h4 class="text-sm font-extrabold text-ume-forest">Tienda Comunitaria</h4>
+            <p class="text-[11px] text-stone-600">Miel melipona, bordados y cosechas locales.</p>
+          </div>
+          <button onclick="cambiarTab('tienda')" class="px-3.5 py-2 rounded-full bg-ume-forest text-white text-[11px] font-bold shrink-0">
+            Ver →
+          </button>
+        </section>
+      `;
+    }
+
+    function renderLugares() {
+      document.getElementById('main-content').innerHTML = `
+        <h3 class="text-base font-extrabold text-ume-forest">Comunidades de la Zona Maya</h3>
+        <div class="space-y-3">
+          ${UME_DATA.comunidades.map(c => `
+            <article class="bg-white rounded-2xl overflow-hidden border border-stone-200 shadow-sm">
+              <img src="${c.imagen}" alt="${c.nombre}" class="w-full h-36 object-cover" />
+              <div class="p-3.5 space-y-1">
+                <div class="flex justify-between items-center">
+                  <h4 class="text-sm font-extrabold text-ume-forest">${c.nombre}</h4>
+                  <span class="text-[10px] font-bold bg-ume-sand text-ume-forest px-2 py-0.5 rounded-full">${c.distancia}</span>
+                </div>
+                <p class="text-xs text-stone-600">${c.descripcion}</p>
+              </div>
+            </article>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderTienda() {
+      document.getElementById('main-content').innerHTML = `
+        <div class="bg-ume-forest text-white rounded-2xl p-4">
+          <h3 class="text-base font-extrabold">Tienda Comunitaria</h3>
+          <p class="text-xs text-emerald-100">Productos directos de cooperativas y artesanos locales.</p>
+        </div>
+        <div class="space-y-3">
+          ${UME_DATA.tienda.map(p => `
+            <div class="bg-white rounded-2xl p-4 border border-stone-200 shadow-sm flex items-center justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-bold text-ume-terracotta uppercase">${p.categoria}</span>
+                <h4 class="text-sm font-extrabold text-stone-800">${p.nombre}</h4>
+                <p class="text-[11px] text-stone-500">${p.vendedor} · ${p.unidad}</p>
+              </div>
+              <div class="text-right shrink-0">
+                <p class="text-sm font-extrabold text-ume-forest">$${p.precio} MXN</p>
+                <button onclick="mostrarAvisoQR()" class="mt-1 px-3 py-1 rounded-full bg-ume-terracotta text-white text-[10px] font-bold">
+                  Apartar QR
+                </button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderAgenda() {
+      document.getElementById('main-content').innerHTML = `
+        <h3 class="text-base font-extrabold text-ume-forest">Agenda Cultural</h3>
+        <div class="bg-white rounded-2xl p-4 border border-stone-200 shadow-sm space-y-2 text-xs">
+          <p class="font-extrabold text-ume-terracotta">Hoy · Tihosuco</p>
+          <p class="font-bold text-stone-800">Recorrido en el Museo de la Guerra de Castas</p>
+          <p class="text-stone-600">09:00 a. m. – 06:00 p. m. · Entrada libre.</p>
+        </div>
+      `;
+    }
+
+    function renderIA() {
+      document.getElementById('main-content').innerHTML = `
+        <div class="bg-ume-forest text-white rounded-2xl p-4">
+          <h3 class="text-base font-extrabold">Asistente Hey U.M.E.</h3>
+          <p class="text-xs text-emerald-100">Pregunta sobre pueblos, cultura o productos locales.</p>
+        </div>
+        <div id="ia-chat" class="space-y-2 text-xs">
+          <div class="bg-white p-3 rounded-2xl border border-stone-200">
+            ¡Ma'alob k'iin! ¿Qué te gustaría descubrir hoy en la Zona Maya?
+          </div>
+        </div>
+        <form onsubmit="enviarPreguntaIA(event)" class="flex gap-2">
+          <input id="ia-input" type="text" placeholder="Escribe tu pregunta..."
+            class="flex-1 px-3.5 py-2.5 rounded-xl border border-stone-300 text-xs bg-white focus:outline-none focus:border-ume-forest" />
+          <button type="submit" class="px-4 py-2.5 rounded-xl bg-ume-forest text-white text-xs font-bold">Enviar</button>
+        </form>
+      `;
+    }
+
+    async function enviarPreguntaIA(e) {
+      e.preventDefault();
+      const input = document.getElementById('ia-input');
+      const pregunta = input.value.trim();
+      if (!pregunta) return;
+
+      const chat = document.getElementById('ia-chat');
+      chat.innerHTML += `<div class="bg-ume-forest text-white p-3 rounded-2xl ml-8">${pregunta}</div>`;
+      input.value = '';
+
+      const res = await preguntarAsistenteUME(pregunta, obtenerIdiomaPreferido());
+      chat.innerHTML += `<div class="bg-white p-3 rounded-2xl border border-stone-200 mr-4">${res.respuesta}</div>`;
+    }
+
+    function renderPerfil() {
+      const usuario = obtenerUsuarioActual();
+      document.getElementById('main-content').innerHTML = `
+        <div class="bg-white rounded-2xl p-5 border border-stone-200 shadow-sm space-y-2">
+          <h3 class="text-base font-extrabold text-ume-forest">${usuario ? usuario.nombre : 'Visitante'}</h3>
+          <p class="text-xs text-stone-500">${usuario ? usuario.correo : ''}</p>
+          <p class="text-xs font-bold text-ume-terracotta">Idioma activo: ${obtenerIdiomaPreferido()}</p>
+        </div>
+        <button onclick="document.getElementById('screen-lang').classList.remove('hidden')"
+          class="w-full py-3 rounded-xl bg-ume-sand text-ume-forest text-xs font-extrabold">
+          Cambiar idioma (ES / Maya / EN)
+        </button>
+        <button onclick="cerrarSesionUME(); location.reload();"
+          class="w-full py-3 rounded-xl border border-red-300 text-red-700 text-xs font-extrabold">
+          Cerrar sesión
+        </button>
+      `;
+    }
+  </script>
+</body>
+</html>
